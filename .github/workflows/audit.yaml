@@ -1,0 +1,50 @@
+name: Audit
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  schedule:
+    - cron: 0 6 * * 1
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: audit-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  presets:
+    name: Presets
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the repository
+        env:
+          gh_token: ${{ github.token }}
+          gh_repo: ${{ github.server_url }}/${{ github.repository }}.git
+          gh_pr: ${{ github.event.pull_request.number }}
+        run: |
+          git init --object-format=sha256 --initial-branch=main .
+          test "$GITHUB_EVENT_NAME" != pull_request || GITHUB_REF="refs/pull/$gh_pr/merge"
+          git \
+            -c credential.helper= \
+            -c credential.helper='!h() { printf "username=x-access-token\npassword=%s\n" "$gh_token"; }; h' \
+            -c credential.useHttpPath=true \
+            fetch \
+            --no-tags \
+            --depth=1 \
+            "$gh_repo" \
+            "+${GITHUB_REF}:refs/remotes/origin/head"
+          git checkout --detach FETCH_HEAD
+          git remote add origin "$gh_repo"
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 26
+          cache: npm
+      - name: Install the dependencies from the lockfile
+        run: npm ci
+      - name: Audit the presets
+        run: npm test

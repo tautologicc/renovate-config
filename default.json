@@ -1,0 +1,17 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:best-practices",
+    "default:disableRateLimiting",
+    "default:label(dependencies)",
+    "default:maintainLockFilesWeekly",
+    "default:prImmediately",
+    "default:rebaseStalePrs",
+    "github>tautologicc/renovate-config:github-actions",
+    "github>tautologicc/renovate-config:nix",
+    "github>tautologicc/renovate-config:renovate-pragma",
+    "github>tautologicc/renovate-config:revisions",
+    "github>tautologicc/renovate-config:security",
+    "github>tautologicc/renovate-config:terraform"
+  ]
+}

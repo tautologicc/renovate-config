@@ -1,0 +1,23 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "customManagers": [
+    {
+      "description": "Update mentions to GitHub runners in GitHub Actions files.",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/(?:^|\\/)(?:workflow-templates|\\.github\\/workflows)\\/.+\\.ya?ml$/",
+        "/(?:^|\\/)action\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "\"?(?<depName>macos|ubuntu|windows)-(?<currentValue>[\\d.]+)\"?"
+      ],
+      "datasourceTemplate": "github-runners"
+    }
+  ],
+  "extends": [
+    "customManagers:githubActionsVersions"
+  ],
+  "gitIgnoredAuthors": [
+    "41898282+github-actions[bot]@users.noreply.github.com"
+  ]
+}
