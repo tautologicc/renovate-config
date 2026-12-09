@@ -1,0 +1,14 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "customManagers": [
+    {
+      "description": "Update the `*VERSION` or `*DEFAULT` variable declared below a `renovate:` pragma comment.",
+      "customType": "regex",
+      "managerFilePatterns": ["/.*/"],
+      "matchStrings": [
+        "(?:^|[\\r\\n])[ \\t]*(?:#+|::+|//+|/\\*+|\\{-|<!--+|--+|;+|%|'|[Rr][Ee][Mm])[ \\t]*renovate:[ \\t]*datasource=(?<datasource>\\S+)(?:\\s+depName=\"?(?<depName>[^\\s\"]+)\"?)?(?:\\s+versioning=(?<versioning>\\S+))?(?:\\s+registryUrl=(?<registryUrl>\\S+))?(?:\\s+extractVersion=(?<extractVersion>\\S+))?(?:\\s+\\w+=\\S+)*[ \\t]*(?:\\*/|-->|-\\})?[ \\t]*\\r?\\n[^\\n]*?(?:[Vv][Ee][Rr][Ss][Ii][Oo][Nn]|[Dd][Ee][Ff][Aa][Uu][Ll][Tt])\\s*(?::=|[:=]|\\s)\\s*[`\"']?(?<currentValue>[vV~^=<>]*\\d[^\\s\"'\\x60,;#]*)"
+      ],
+      "versioningTemplate": "{{#if versioning}}{{versioning}}{{else}}semver-coerced{{/if}}"
+    }
+  ]
+}

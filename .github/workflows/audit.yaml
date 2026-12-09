@@ -1,0 +1,20 @@
+name: Audit
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  schedule:
+    - cron: 0 6 * * 1
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: audit-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  presets:
+    name: Presets
+    uses: tautologicc/workflows/.github/workflows/audit-node.yaml@1b1bf86c9c509eeb4ee2b26b7fa4f4b1b68b7cadecdb76d8e3da6780e8e3c9d8 # main
