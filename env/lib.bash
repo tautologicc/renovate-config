@@ -45,15 +45,19 @@ use_ssh_agent() {
 		)"
 }
 
-# use_git_signing [allowed_signers [signing_key]]
+# use_git_signing <allowed_signers> [signing_key]
 #
 # Signs commits and tags with SSH. A relative allowed_signers path is resolved
-# against the project root; it defaults to .gitallowedsigners.
+# against the project root.
 use_git_signing() {
+	(($#)) || {
+		log_error "use_git_signing: missing allowed_signers"
+		return 1
+	}
 	has git || return 0
 	git rev-parse --git-dir >/dev/null 2>&1 || return 0
 
-	local signers=${1:-.gitallowedsigners} key=${2:-}
+	local signers=$1 key=${2:-}
 	[[ $signers == /* ]] || signers=$PWD/$signers
 
 	local -a settings=(
@@ -73,15 +77,19 @@ use_git_signing() {
 	export GIT_CONFIG_COUNT=$n
 }
 
-# use_jj_signing [allowed_signers [signing_key]]
+# use_jj_signing <allowed_signers> [signing_key]
 #
 # Signs revisions with SSH when they are pushed. A relative allowed_signers path
-# is resolved against the project root; it defaults to .gitallowedsigners.
+# is resolved against the project root.
 use_jj_signing() {
+	(($#)) || {
+		log_error "use_jj_signing: missing allowed_signers"
+		return 1
+	}
 	has jj || return 0
 	jj root >/dev/null 2>&1 || return 0
 
-	local signers=${1:-.gitallowedsigners} key=${2:-}
+	local signers=$1 key=${2:-}
 	[[ $signers == /* ]] || signers=$PWD/$signers
 
 	jj config set --repo revsets.git-sign-on-push '~signed() & mine()'
