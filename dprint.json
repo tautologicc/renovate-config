@@ -1,15 +1,6 @@
 {
   "$schema": "https://dprint.dev/schemas/v0.json",
-  "excludes": [
-    "**/node_modules",
-    "**/*-lock.json"
-  ],
-  "plugins": [
-    "npm:@dprint/json@0.26.0",
-    "npm:@dprint/markdown@0.29.0",
-    "npm:@dprint/typescript@0.101.0",
-    "https://plugins.dprint.dev/g-plane/pretty_yaml-v0.6.0.wasm"
-  ],
+  "excludes": ["**/node_modules", "**/*-lock.json"],
   "json": {
     "spaceSurroundingProperties": false
   },
@@ -17,8 +8,17 @@
     "textWrap": "maintainAndWrap",
     "heading.blankLinesAbove": 2
   },
+  "shuck": {},
   "typescript": {
     "useBraces": "always",
     "singleBodyPosition": "nextLine"
-  }
+  },
+  "yaml": {},
+  "plugins": [
+    "npm:@dprint/json@0.26.0",
+    "npm:@dprint/markdown@0.29.0",
+    "npm:@dprint/shuck@0.4.0",
+    "npm:@dprint/typescript@0.101.0",
+    "npm:dprint-plugin-yaml@0.6.0"
+  ]
 }
