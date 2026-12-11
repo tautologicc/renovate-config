@@ -33,6 +33,7 @@ use_ssh_agent() {
 	has ssh-agent || return 0
 
 	local env=${1:-$HOME/.ssh/agent/env}
+	# shellcheck source=/dev/null
 	source "$env" 2>/dev/null || unset SSH_AGENT_PID SSH_AUTH_SOCK
 
 	# ssh-add -l answers with 0 when keys are loaded, 1 when none are, and
