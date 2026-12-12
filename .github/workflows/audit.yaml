@@ -21,7 +21,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Check out repository
-        uses: tautologicc/actions/checkout@3da11ff87757acd29e701b17ce34e4fbb849c8a84a4e969b9075f7b2cee8228f # main
+        uses: tautologicc/actions/checkout@17a67693431ae6c4be9a9e5cf7afa86c2f4fa9dbe66ff275bfcf77d669955c0b # main
       - name: Set up Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
