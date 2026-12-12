@@ -1,0 +1,13 @@
+// Project settings for Gram (https://gram-editor.com).
+{
+  // Format every language in this repository with its pinned dprint.
+  // Run `npm install` first so node_modules/.bin/dprint exists.
+  // `fmt --stdin` reads the buffer from stdin, and the path picks the
+  // plugin and this repository's dprint.json.
+  "formatter": {
+    "external": {
+      "command": "node_modules/.bin/dprint",
+      "arguments": ["fmt", "--stdin", "{buffer_path}"]
+    }
+  }
+}
