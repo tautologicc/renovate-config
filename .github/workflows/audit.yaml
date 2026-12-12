@@ -18,32 +18,16 @@ jobs:
   presets:
     name: Presets
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 5
     steps:
-      - name: Check out the repository
-        env:
-          gh_token: ${{ github.token }}
-          gh_repo: ${{ github.server_url }}/${{ github.repository }}.git
-          gh_ref: ${{ github.event_name == 'pull_request' && format('refs/pull/{0}/merge', github.event.pull_request.number) || github.ref }}
-        run: |
-          git init --object-format=sha256 --initial-branch=main .
-          git \
-            -c credential.helper= \
-            -c credential.helper='!printf "username=x-access-token\npassword=%s\n" "$gh_token"; :' \
-            -c credential.useHttpPath=true \
-            fetch \
-            --no-tags \
-            --depth=1 \
-            "$gh_repo" \
-            "+${gh_ref}:refs/remotes/origin/head"
-          git checkout --detach FETCH_HEAD
-          git remote add origin "$gh_repo"
+      - name: Check out repository
+        uses: tautologicc/actions/checkout@3da11ff87757acd29e701b17ce34e4fbb849c8a84a4e969b9075f7b2cee8228f # main
       - name: Set up Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 26
           cache: npm
-      - name: Install the dependencies from the lockfile
+      - name: Install dependencies
         run: npm ci
-      - name: Audit the presets
+      - name: Audit presets
         run: npm test
