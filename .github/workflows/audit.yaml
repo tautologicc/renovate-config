@@ -24,10 +24,9 @@ jobs:
         env:
           gh_token: ${{ github.token }}
           gh_repo: ${{ github.server_url }}/${{ github.repository }}.git
-          gh_pr: ${{ github.event.pull_request.number }}
+          gh_ref: ${{ github.event_name == 'pull_request' && format('refs/pull/{0}/merge', github.event.pull_request.number) || github.ref }}
         run: |
           git init --object-format=sha256 --initial-branch=main .
-          test "$GITHUB_EVENT_NAME" != pull_request || GITHUB_REF="refs/pull/$gh_pr/merge"
           git \
             -c credential.helper= \
             -c credential.helper='!h() { printf "username=x-access-token\npassword=%s\n" "$gh_token"; }; h' \
@@ -36,7 +35,7 @@ jobs:
             --no-tags \
             --depth=1 \
             "$gh_repo" \
-            "+${GITHUB_REF}:refs/remotes/origin/head"
+            "+${gh_ref}:refs/remotes/origin/head"
           git checkout --detach FETCH_HEAD
           git remote add origin "$gh_repo"
       - name: Set up Node.js
