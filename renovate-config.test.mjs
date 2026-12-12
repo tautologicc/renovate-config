@@ -1,4 +1,6 @@
 import { suite, test } from "node:test";
+import defaultPreset from "./default.json" with { type: "json" };
+import repoConfig from "./renovate.json" with { type: "json" };
 import { here, jsonHere, listHere, runHere } from "./utilities.mjs";
 
 const DEFAULT_PRESET_FILE = "default.json";
@@ -9,8 +11,6 @@ const PRESET_PREFIX = `${DEFAULT_PRESET_REFERENCE}:`;
 const REPO_CONFIG_FILE = "renovate.json";
 const SCHEMA_URL = "https://docs.renovatebot.com/renovate-schema.json";
 
-const defaultPreset = await jsonHere(DEFAULT_PRESET_FILE);
-const repoConfig = await jsonHere(REPO_CONFIG_FILE);
 const referencedPresetFiles = defaultPreset.extends
   .filter((source) => source.startsWith(PRESET_PREFIX))
   .map((source) => `${source.slice(PRESET_PREFIX.length)}.json`);

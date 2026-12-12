@@ -1,6 +1,6 @@
 import { suite, test } from "node:test";
 import { isDeepStrictEqual } from "node:util";
-import { jsonHere } from "./utilities.mjs";
+import pragmaPreset from "./renovate-pragma.json" with { type: "json" };
 
 let RE2;
 try {
@@ -10,9 +10,7 @@ try {
   RE2 = undefined;
 }
 
-const MANAGER = (await jsonHere("renovate-pragma.json")).customManagers.find(
-  (entry) => entry.customType === "regex",
-);
+const MANAGER = pragmaPreset.customManagers.find((entry) => entry.customType === "regex");
 
 /** Renovate's engine, with the same `RegExp` fallback as lib/util/regex.ts. */
 const DEFAULT_ENGINE = RE2 ?? RegExp;
