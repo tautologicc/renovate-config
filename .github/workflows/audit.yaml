@@ -29,7 +29,7 @@ jobs:
           git init --object-format=sha256 --initial-branch=main .
           git \
             -c credential.helper= \
-            -c credential.helper='!h() { printf "username=x-access-token\npassword=%s\n" "$gh_token"; }; h' \
+            -c credential.helper='!printf "username=x-access-token\npassword=%s\n" "$gh_token"; :' \
             -c credential.useHttpPath=true \
             fetch \
             --no-tags \
