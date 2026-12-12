@@ -3,5 +3,12 @@
   "commitMessageAction": "bump",
   "commitMessagePrefix": "deps:",
   "commitMessageTopic": "{{depName}}",
+  "lockFileMaintenance": {
+    "commitMessageAction": "refresh",
+    "commitMessageTopic": "lock files"
+  },
+  "pin": {
+    "commitMessageAction": "pin"
+  },
   "semanticCommits": "disabled"
 }
