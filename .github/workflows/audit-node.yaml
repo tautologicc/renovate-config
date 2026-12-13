@@ -13,12 +13,12 @@ on:
       timeout-minutes:
         description: Job timeout in minutes
         type: number
-        default: 5
+        default: 1
 permissions:
   contents: read
 jobs:
   audit:
-    name: Audit
+    name: Node.js
     runs-on: ubuntu-latest
     timeout-minutes: ${{ inputs.timeout-minutes }}
     steps:
@@ -31,10 +31,6 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
-      - name: Run build script
-        run: npm run build --if-present
-      - name: Run tests
-        run: npm test
       - name: Audit runtime dependencies
         run: npm audit --omit=dev --audit-level=${{ inputs.audit-level }}
       - name: Verify registry signatures
