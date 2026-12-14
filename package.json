@@ -10,7 +10,7 @@
   "devDependencies": {
     "dprint": "0.67.1",
     "re2": "1.27.2",
-    "renovate": "45.28.5"
+    "renovate": "45.34.2"
   },
   "engines": {
     "node": ">=26.13.1"
