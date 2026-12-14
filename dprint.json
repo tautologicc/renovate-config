@@ -1,23 +1,26 @@
 {
   "$schema": "https://dprint.dev/schemas/v0.json",
-  "excludes": ["**/node_modules", "**/*-lock.json"],
+  "excludes": ["**/*.lock", "**/*-lock.json"],
   "json": {
-    "spaceSurroundingProperties": false
+    "trailingCommas": "jsonc"
   },
   "markdown": {
     "textWrap": "maintainAndWrap",
     "heading.blankLinesAbove": 2
   },
-  "shuck": {},
+  "shuck": {
+  },
   "typescript": {
     "useBraces": "always",
     "singleBodyPosition": "nextLine"
   },
-  "yaml": {},
+  "yaml": {
+    "formatComments": true
+  },
   "plugins": [
     "npm:@dprint/json@0.26.0",
     "npm:@dprint/markdown@0.29.0",
-    "npm:@dprint/shuck@0.4.0",
+    "npm:@dprint/shuck@0.2.8",
     "npm:@dprint/typescript@0.101.0",
     "npm:dprint-plugin-yaml@0.6.0"
   ]

@@ -3,9 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test",
-    "test:watch": "node --test --watch",
-    "format": "dprint fmt"
+    "test": "dprint check && node --test",
+    "test:watch": "node --test --watch"
   },
   "devDependencies": {
     "dprint": "0.66.3",
