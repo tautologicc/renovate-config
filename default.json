@@ -9,6 +9,7 @@
     "default:rebaseStalePrs",
     "github>tautologicc/renovate-config:github-actions",
     "github>tautologicc/renovate-config:nix",
+    "github>tautologicc/renovate-config:ownership",
     "github>tautologicc/renovate-config:renovate-pragma",
     "github>tautologicc/renovate-config:revisions",
     "github>tautologicc/renovate-config:security",
