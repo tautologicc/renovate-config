@@ -15,4 +15,4 @@ concurrency:
 jobs:
   presets:
     name: Presets
-    uses: tautologicc/workflows/.github/workflows/test-node.yaml@1b1bf86c9c509eeb4ee2b26b7fa4f4b1b68b7cadecdb76d8e3da6780e8e3c9d8 # main
+    uses: tautologicc/workflows/.github/workflows/test-node.yaml@f0171da17f9df05d9f2647c6da2f15f9481ab35649f837e91a7f0e5619a0cbbf # main
