@@ -8,7 +8,7 @@
   },
   "devDependencies": {
     "@types/node": "26.6.12",
-    "dprint": "0.66.3",
+    "dprint": "0.67.1",
     "re2": "1.27.2",
     "renovate": "45.25.3",
     "typescript": "7.0.2"
