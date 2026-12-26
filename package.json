@@ -10,7 +10,7 @@
     "@types/node": "26.6.12",
     "dprint": "0.67.1",
     "re2": "1.27.2",
-    "renovate": "45.32.5",
+    "renovate": "45.49.7",
     "typescript": "7.0.2"
   },
   "engines": {
